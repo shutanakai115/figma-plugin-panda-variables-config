@@ -223,6 +223,20 @@
     height: 16px;
   }
   
+  .checkbox-label input[type="checkbox"]:checked {
+    accent-color: #0d99ff;
+  }
+  
+  .checkbox-label:has(input[type="checkbox"]:checked) {
+    border-color: #0d99ff;
+    background: #f0f8ff;
+  }
+  
+  .checkbox-label:has(input[type="checkbox"]:checked) span {
+    color: #0d99ff;
+    font-weight: 600;
+  }
+  
   .checkbox-label small {
     margin-top: 4px;
     color: #666;
@@ -256,7 +270,16 @@
   
   .radio-label input[type="radio"]:checked + span {
     color: #0d99ff;
-    font-weight: 500;
+    font-weight: 600;
+  }
+  
+  .radio-label input[type="radio"]:checked {
+    accent-color: #0d99ff;
+  }
+  
+  .radio-label:has(input[type="radio"]:checked) {
+    border-color: #0d99ff;
+    background: #f0f8ff;
   }
   
   .radio-label small {
@@ -312,6 +335,7 @@
     right: 0;
     height: 1px;
     background: #e1e5e9;
+    width: 100%;
   }
   
   .divider span {
@@ -319,6 +343,8 @@
     padding: 0 16px;
     color: #666;
     font-size: 14px;
+    position: relative;
+    z-index: 1;
   }
   
   .config-preview {

@@ -36,19 +36,28 @@ const GRID_SYSTEMS: GridSystem[] = [
   }
 ];
 
-// 4px grid system tokens - 4px increments
+// 4px grid system tokens - 2px increments (0.5 steps)
 const TOKENS_4PX: TokenTemplates = {
   rem: {
     spacing: {
       0: { value: "0" }, // 0px
+      0.5: { value: "0.125rem" }, // 2px
       1: { value: "0.25rem" }, // 4px
+      1.5: { value: "0.375rem" }, // 6px
       2: { value: "0.5rem" }, // 8px
+      2.5: { value: "0.625rem" }, // 10px
       3: { value: "0.75rem" }, // 12px
+      3.5: { value: "0.875rem" }, // 14px
       4: { value: "1rem" }, // 16px
+      4.5: { value: "1.125rem" }, // 18px
       5: { value: "1.25rem" }, // 20px
+      5.5: { value: "1.375rem" }, // 22px
       6: { value: "1.5rem" }, // 24px
+      6.5: { value: "1.625rem" }, // 26px
       7: { value: "1.75rem" }, // 28px
+      7.5: { value: "1.875rem" }, // 30px
       8: { value: "2rem" }, // 32px
+      8.5: { value: "2.125rem" }, // 34px
       9: { value: "2.25rem" }, // 36px
       10: { value: "2.5rem" }, // 40px
       11: { value: "2.75rem" }, // 44px
@@ -91,14 +100,23 @@ const TOKENS_4PX: TokenTemplates = {
     },
     sizes: {
       0: { value: "0" }, // 0px
+      0.5: { value: "0.125rem" }, // 2px
       1: { value: "0.25rem" }, // 4px
+      1.5: { value: "0.375rem" }, // 6px
       2: { value: "0.5rem" }, // 8px
+      2.5: { value: "0.625rem" }, // 10px
       3: { value: "0.75rem" }, // 12px
+      3.5: { value: "0.875rem" }, // 14px
       4: { value: "1rem" }, // 16px
+      4.5: { value: "1.125rem" }, // 18px
       5: { value: "1.25rem" }, // 20px
+      5.5: { value: "1.375rem" }, // 22px
       6: { value: "1.5rem" }, // 24px
+      6.5: { value: "1.625rem" }, // 26px
       7: { value: "1.75rem" }, // 28px
+      7.5: { value: "1.875rem" }, // 30px
       8: { value: "2rem" }, // 32px
+      8.5: { value: "2.125rem" }, // 34px
       9: { value: "2.25rem" }, // 36px
       10: { value: "2.5rem" }, // 40px
       11: { value: "2.75rem" }, // 44px
@@ -162,14 +180,23 @@ const TOKENS_4PX: TokenTemplates = {
   px: {
     spacing: {
       0: { value: "0px" }, // 0px
+      0.5: { value: "2px" }, // 2px
       1: { value: "4px" }, // 4px
+      1.5: { value: "6px" }, // 6px
       2: { value: "8px" }, // 8px
+      2.5: { value: "10px" }, // 10px
       3: { value: "12px" }, // 12px
+      3.5: { value: "14px" }, // 14px
       4: { value: "16px" }, // 16px
+      4.5: { value: "18px" }, // 18px
       5: { value: "20px" }, // 20px
+      5.5: { value: "22px" }, // 22px
       6: { value: "24px" }, // 24px
+      6.5: { value: "26px" }, // 26px
       7: { value: "28px" }, // 28px
+      7.5: { value: "30px" }, // 30px
       8: { value: "32px" }, // 32px
+      8.5: { value: "34px" }, // 34px
       9: { value: "36px" }, // 36px
       10: { value: "40px" }, // 40px
       11: { value: "44px" }, // 44px
@@ -212,14 +239,23 @@ const TOKENS_4PX: TokenTemplates = {
     },
     sizes: {
       0: { value: "0px" }, // 0px
+      0.5: { value: "2px" }, // 2px
       1: { value: "4px" }, // 4px
+      1.5: { value: "6px" }, // 6px
       2: { value: "8px" }, // 8px
+      2.5: { value: "10px" }, // 10px
       3: { value: "12px" }, // 12px
+      3.5: { value: "14px" }, // 14px
       4: { value: "16px" }, // 16px
+      4.5: { value: "18px" }, // 18px
       5: { value: "20px" }, // 20px
+      5.5: { value: "22px" }, // 22px
       6: { value: "24px" }, // 24px
+      6.5: { value: "26px" }, // 26px
       7: { value: "28px" }, // 28px
+      7.5: { value: "30px" }, // 30px
       8: { value: "32px" }, // 32px
+      8.5: { value: "34px" }, // 34px
       9: { value: "36px" }, // 36px
       10: { value: "40px" }, // 40px
       11: { value: "44px" }, // 44px
@@ -282,20 +318,29 @@ const TOKENS_4PX: TokenTemplates = {
   }
 };
 
-// 8px grid system tokens - 8px increments
+// 8px grid system tokens - 4px increments (0.5 steps)
 const TOKENS_8PX: TokenTemplates = {
   rem: {
     spacing: {
-    0: { value: "0" }, // 0px
-    1: { value: "0.5rem" }, // 8px
-    2: { value: "1rem" }, // 16px
-    3: { value: "1.5rem" }, // 24px
-    4: { value: "2rem" }, // 32px
-    5: { value: "2.5rem" }, // 40px
-    6: { value: "3rem" }, // 48px
-    7: { value: "3.5rem" }, // 56px
-    8: { value: "4rem" }, // 64px
-    9: { value: "4.5rem" }, // 72px
+      0: { value: "0" }, // 0px
+      0.5: { value: "0.25rem" }, // 4px
+      1: { value: "0.5rem" }, // 8px
+      1.5: { value: "0.75rem" }, // 12px
+      2: { value: "1rem" }, // 16px
+      2.5: { value: "1.25rem" }, // 20px
+      3: { value: "1.5rem" }, // 24px
+      3.5: { value: "1.75rem" }, // 28px
+      4: { value: "2rem" }, // 32px
+      4.5: { value: "2.25rem" }, // 36px
+      5: { value: "2.5rem" }, // 40px
+      5.5: { value: "2.75rem" }, // 44px
+      6: { value: "3rem" }, // 48px
+      6.5: { value: "3.25rem" }, // 52px
+      7: { value: "3.5rem" }, // 56px
+      7.5: { value: "3.75rem" }, // 60px
+      8: { value: "4rem" }, // 64px
+      8.5: { value: "4.25rem" }, // 68px
+      9: { value: "4.5rem" }, // 72px
     10: { value: "5rem" }, // 80px
     11: { value: "5.5rem" }, // 88px
     12: { value: "6rem" }, // 96px
@@ -330,14 +375,23 @@ const TOKENS_8PX: TokenTemplates = {
   },
   sizes: {
     0: { value: "0" }, // 0px
+    0.5: { value: "0.25rem" }, // 4px
     1: { value: "0.5rem" }, // 8px
+    1.5: { value: "0.75rem" }, // 12px
     2: { value: "1rem" }, // 16px
+    2.5: { value: "1.25rem" }, // 20px
     3: { value: "1.5rem" }, // 24px
+    3.5: { value: "1.75rem" }, // 28px
     4: { value: "2rem" }, // 32px
+    4.5: { value: "2.25rem" }, // 36px
     5: { value: "2.5rem" }, // 40px
+    5.5: { value: "2.75rem" }, // 44px
     6: { value: "3rem" }, // 48px
+    6.5: { value: "3.25rem" }, // 52px
     7: { value: "3.5rem" }, // 56px
+    7.5: { value: "3.75rem" }, // 60px
     8: { value: "4rem" }, // 64px
+    8.5: { value: "4.25rem" }, // 68px
     9: { value: "4.5rem" }, // 72px
     10: { value: "5rem" }, // 80px
     11: { value: "5.5rem" }, // 88px
@@ -394,14 +448,23 @@ const TOKENS_8PX: TokenTemplates = {
   px: {
     spacing: {
       0: { value: "0px" }, // 0px
+      0.5: { value: "4px" }, // 4px
       1: { value: "8px" }, // 8px
+      1.5: { value: "12px" }, // 12px
       2: { value: "16px" }, // 16px
+      2.5: { value: "20px" }, // 20px
       3: { value: "24px" }, // 24px
+      3.5: { value: "28px" }, // 28px
       4: { value: "32px" }, // 32px
+      4.5: { value: "36px" }, // 36px
       5: { value: "40px" }, // 40px
+      5.5: { value: "44px" }, // 44px
       6: { value: "48px" }, // 48px
+      6.5: { value: "52px" }, // 52px
       7: { value: "56px" }, // 56px
+      7.5: { value: "60px" }, // 60px
       8: { value: "64px" }, // 64px
+      8.5: { value: "68px" }, // 68px
       9: { value: "72px" }, // 72px
       10: { value: "80px" }, // 80px
       11: { value: "88px" }, // 88px
@@ -437,14 +500,23 @@ const TOKENS_8PX: TokenTemplates = {
     },
     sizes: {
       0: { value: "0px" }, // 0px
+      0.5: { value: "4px" }, // 4px
       1: { value: "8px" }, // 8px
+      1.5: { value: "12px" }, // 12px
       2: { value: "16px" }, // 16px
+      2.5: { value: "20px" }, // 20px
       3: { value: "24px" }, // 24px
+      3.5: { value: "28px" }, // 28px
       4: { value: "32px" }, // 32px
+      4.5: { value: "36px" }, // 36px
       5: { value: "40px" }, // 40px
+      5.5: { value: "44px" }, // 44px
       6: { value: "48px" }, // 48px
+      6.5: { value: "52px" }, // 52px
       7: { value: "56px" }, // 56px
+      7.5: { value: "60px" }, // 60px
       8: { value: "64px" }, // 64px
+      8.5: { value: "68px" }, // 68px
       9: { value: "72px" }, // 72px
       10: { value: "80px" }, // 80px
       11: { value: "88px" }, // 88px
