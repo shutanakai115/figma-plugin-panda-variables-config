@@ -1,0 +1,875 @@
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 16px;
+    background: #f8f9fa;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e1e5e9;
+  }
+  
+  h2 {
+    margin: 0;
+    color: #1e1e1e;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  button {
+    background: #0d99ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  button:hover {
+    background: #0b7ce6;
+  }
+  
+  button.secondary {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #d9d9d9;
+  }
+  
+  button.secondary:hover {
+    background: #f5f5f5;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+  
+  
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+  
+  .empty-state h3 {
+    margin: 0 0 16px 0;
+    color: #333;
+  }
+  
+  .property-info {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .property-info h4 {
+    margin: 0 0 12px 0;
+    color: #1e1e1e;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .property-list {
+    margin-bottom: 12px;
+  }
+  
+  .property-item {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .property-item strong {
+    color: #0d99ff;
+    font-weight: 600;
+  }
+  
+  .property-note {
+    margin: 0;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #0d99ff;
+  }
+  
+  .property-note code {
+    background: #e1e5e9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Monaco, 'Courier New', monospace;
+    font-size: 12px;
+    color: #333;
+  }
+  
+  .variants-info {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e1e5e9;
+  }
+  
+  .variants-info h5 {
+    margin: 0 0 12px 0;
+    color: #1e1e1e;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .variants-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .rule-item {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.4;
+  }
+  
+  .rule-item strong {
+    color: #0d99ff;
+    font-weight: 600;
+  }
+  
+  .rule-item code {
+    background: #e1e5e9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Monaco, 'Courier New', monospace;
+    font-size: 11px;
+    color: #333;
+  }
+  
+  .config-options {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .option-section {
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .option-section h4 {
+    margin: 0 0 8px 0;
+    color: #1e1e1e;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .option-section h5 {
+    margin: 0 0 8px 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .option-section p {
+    margin: 0 0 16px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .option-section small {
+    color: #999;
+    font-size: 12px;
+  }
+  
+  .checkbox-group {
+    margin-bottom: 20px;
+  }
+  
+  .checkbox-label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.2s;
+  }
+  
+  .checkbox-label:hover {
+    border-color: #0d99ff;
+  }
+  
+  .checkbox-label input[type="checkbox"] {
+    margin-bottom: 4px;
+    width: 16px;
+    height: 16px;
+  }
+  
+  .checkbox-label small {
+    margin-top: 4px;
+    color: #666;
+    font-size: 12px;
+  }
+  
+  .radio-group {
+    margin-bottom: 20px;
+  }
+  
+  .radio-label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  
+  .radio-label:hover {
+    border-color: #0d99ff;
+  }
+  
+  .radio-label input[type="radio"] {
+    margin-bottom: 4px;
+    width: 16px;
+    height: 16px;
+  }
+  
+  .radio-label input[type="radio"]:checked + span {
+    color: #0d99ff;
+    font-weight: 500;
+  }
+  
+  .radio-label small {
+    margin-top: 4px;
+    color: #666;
+  }
+  
+  .primary-btn {
+    background: #0d99ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  
+  .primary-btn:hover {
+    background: #0b7ce6;
+  }
+  
+  .secondary-btn {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  
+  .secondary-btn:hover {
+    background: #f5f5f5;
+  }
+  
+  .divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+  }
+  
+  .divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e1e5e9;
+  }
+  
+  .divider span {
+    background: #f8f9fa;
+    padding: 0 16px;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .config-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    padding: 16px;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  
+  .config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .config-preview h3 {
+    margin: 0;
+    color: #1e1e1e;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .options-summary {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    color: #6c757d;
+    flex-wrap: wrap;
+  }
+
+  .option-tag {
+    background: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  
+  .config-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .config-btn {
+    background: #0d99ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .config-btn:hover {
+    background: #0b7ce6;
+  }
+  
+  .config-btn.secondary {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #d9d9d9;
+  }
+  
+  .config-btn.secondary:hover {
+    background: #f5f5f5;
+  }
+  
+  .config-content {
+    background: #f8f9fa;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: Monaco, 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+    max-height: calc(100vh - 120px);
+  }
+</style>
+
+<div class="header">
+  <h2>Figma Variables → Panda CSS Config</h2>
+  <div>
+    <button id="cancel" class="secondary">Cancel</button>
+  </div>
+</div>
+
+<div id="loading" class="loading" style="display: none;">
+  Generating configuration...
+</div>
+
+  <div id="main-content">
+    <div id="empty-state" class="empty-state">
+      <h3>Generate Panda CSS Configuration</h3>
+      
+      <div class="property-info">
+        <h4>Supported Figma Variable Properties</h4>
+        <div class="property-list">
+          <div class="property-item">
+            <strong>Color:</strong> Converts to Panda CSS colors tokens
+          </div>
+          <div class="property-item">
+            <strong>FontSize:</strong> Converts to Panda CSS fontSizes tokens
+          </div>
+          <div class="property-item">
+            <strong>LineHeight:</strong> Converts to Panda CSS lineHeights tokens
+          </div>
+                <div class="property-item">
+                  <strong>LetterSpacing:</strong> Converts to Panda CSS letterSpacings tokens
+                </div>
+                <div class="property-item">
+                  <strong>FontWeight:</strong> Converts to Panda CSS fontWeights tokens
+                </div>
+                <div class="property-item">
+                  <strong>BorderRadius:</strong> Converts to Panda CSS radii tokens
+                </div>
+        </div>
+        <p class="property-note">
+          <small><strong>Variable naming format:</strong> <code>PropertyName_Category_Subcategory</code><br>
+          <strong>Examples:</strong> <code>Color_Primary_Blue</code>, <code>FontSize_Heading_Large</code>, <code>LineHeight_Body_Normal</code>, <code>FontWeight_Regular</code>, <code>BorderRadius_Small</code></small>
+        </p>
+        
+        <div class="variants-info">
+          <h5>Figma Variants Naming</h5>
+          <div class="variants-rules">
+                <div class="rule-item">
+                  <strong>Base Tokens:</strong> Use direct values (e.g., <code>Color_Primary_Blue</code> = #0066CC, <code>FontWeight_Regular</code> = 400, <code>BorderRadius_Small</code> = 8)
+                </div>
+            <div class="rule-item">
+              <strong>Semantic Tokens:</strong> Use variable references (e.g., <code>Color_Text_Primary</code> → <code>Color_Primary_Blue</code>)
+            </div>
+            <div class="rule-item">
+              <strong>Numeric Values:</strong> Supports decimal values (e.g., 0.48px, 7.68px) with precise conversion
+            </div>
+            <div class="rule-item">
+              <strong>Segmentation:</strong> Use underscores (_) to separate segments, not slashes (/)
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="config-options">
+      <div class="option-section">
+        <h4>Configuration Options</h4>
+        <p>Choose what to include in your Panda CSS configuration:</p>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-figma-variables" checked>
+            <span>Include Figma Variables</span>
+            <small>Convert your existing Figma variables (colors, fonts, etc.)</small>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-spacing" checked>
+            <span>Include Spacing Tokens</span>
+            <small>Add predefined spacing tokens with grid system</small>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-sizes" checked>
+            <span>Include Size Tokens</span>
+            <small>Add predefined size tokens with grid system</small>
+          </label>
+        </div>
+        
+        <div class="radio-group">
+          <h5>Grid System for Tokens:</h5>
+          <label class="radio-label">
+            <input type="radio" name="grid-system" value="4px" id="grid-4px">
+            <span>4px Grid System</span>
+            <small>4px increments</small>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="grid-system" value="8px" id="grid-8px" checked>
+            <span>8px Grid System</span>
+            <small>8px increments</small>
+          </label>
+        </div>
+        
+        <div class="radio-group">
+          <h5>Unit Conversion:</h5>
+          <label class="radio-label">
+            <input type="radio" name="unit-conversion" value="px" id="unit-px">
+            <span>Keep as px</span>
+            <small>Preserve original px values</small>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="unit-conversion" value="rem" id="unit-rem" checked>
+            <span>Convert to rem</span>
+            <small>Convert px values to rem (16px = 1rem)</small>
+          </label>
+        </div>
+        
+            <div class="radio-group">
+              <h5>Letter Spacing Unit:</h5>
+              <label class="radio-label">
+                <input type="radio" name="letter-spacing-unit" value="px" id="letter-spacing-px">
+                <span>Keep as px</span>
+                <small>Preserve original px values</small>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="letter-spacing-unit" value="em" id="letter-spacing-em" checked>
+                <span>Convert to em</span>
+                <small>Convert px values to em (16px = 1em)</small>
+              </label>
+            </div>
+            <div class="radio-group">
+              <h5>Full Circle Values:</h5>
+              <label class="radio-label">
+                <input type="radio" name="include-full-circle" value="false" id="full-circle-false" checked>
+                <span>Don't include</span>
+                <small>Only include BorderRadius variables from Figma</small>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="include-full-circle" value="true" id="full-circle-true">
+                <span>Include full circle</span>
+                <small>Add "full" radius value (100%) for complete circles</small>
+              </label>
+            </div>
+        
+        <button id="generate-config" class="primary-btn">Generate Configuration</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panda-config-preview" class="config-preview" style="display: none;">
+  <div class="config-header">
+    <h3>Panda CSS Config Tokens Preview</h3>
+    <div id="options-summary" class="options-summary"></div>
+  </div>
+  <div class="config-actions">
+    <button id="copy-config" class="config-btn">Copy to Clipboard</button>
+    <button id="download-config" class="config-btn">Download JSON</button>
+    <button id="close-preview" class="config-btn secondary">Close</button>
+  </div>
+  <pre id="config-content" class="config-content"></pre>
+</div>
+
+<script>
+
+function showLoading() {
+  const loadingEl = document.getElementById('loading');
+  const emptyEl = document.getElementById('empty-state');
+  
+  loadingEl.style.display = 'block';
+  emptyEl.style.display = 'none';
+}
+
+function hideLoading() {
+  const loadingEl = document.getElementById('loading');
+  loadingEl.style.display = 'none';
+}
+
+function showPandaConfigPreview(config, options = {}) {
+  const previewEl = document.getElementById('panda-config-preview');
+  const contentEl = document.getElementById('config-content');
+  const emptyEl = document.getElementById('empty-state');
+  const optionsSummaryEl = document.getElementById('options-summary');
+  
+  hideLoading();
+  emptyEl.style.display = 'none';
+  
+  // Display options summary in the header
+  displayOptionsSummary(optionsSummaryEl, options);
+  
+  // Display only the config content
+  contentEl.textContent = JSON.stringify(config, null, 2);
+  previewEl.style.display = 'block';
+  
+  // Store config for copy/download functionality
+  window.currentConfig = config;
+}
+
+function displayOptionsSummary(element, options) {
+  const tags = [];
+  
+  if (options.includeFigmaVariables) {
+    tags.push('<span class="option-tag">Figma Variables</span>');
+  }
+  
+  if (options.includeSpacing) {
+    tags.push('<span class="option-tag">Spacing</span>');
+  }
+  
+  if (options.includeSizes) {
+    tags.push('<span class="option-tag">Sizes</span>');
+  }
+  
+  if (options.gridSystem) {
+    tags.push(`<span class="option-tag">${options.gridSystem} Grid</span>`);
+  }
+  
+  if (options.unitConversion) {
+    tags.push(`<span class="option-tag">${options.unitConversion}</span>`);
+  }
+  
+  if (options.letterSpacingUnit) {
+    tags.push(`<span class="option-tag">Letter: ${options.letterSpacingUnit}</span>`);
+  }
+  
+  if (options.includeFullCircle) {
+    tags.push('<span class="option-tag">Full Circle</span>');
+  }
+  
+  element.innerHTML = tags.join('');
+}
+
+function createOptionsSummary(options) {
+  const summary = [];
+  summary.push('// Configuration Options Used:');
+  
+  if (options.includeFigmaVariables) {
+    summary.push('// ✓ Figma Variables included');
+  }
+  
+  if (options.includeSpacing) {
+    summary.push('// ✓ Spacing tokens included');
+  }
+  
+  if (options.includeSizes) {
+    summary.push('// ✓ Size tokens included');
+  }
+  
+  if (options.gridSystem) {
+    summary.push(`// Grid System: ${options.gridSystem}`);
+  }
+  
+  if (options.unitConversion) {
+    summary.push(`// Unit Conversion: ${options.unitConversion}`);
+  }
+  
+  if (options.letterSpacingUnit) {
+    summary.push(`// Letter Spacing Unit: ${options.letterSpacingUnit}`);
+  }
+  
+  return summary.join('\n');
+}
+
+function hidePandaConfigPreview() {
+  const previewEl = document.getElementById('panda-config-preview');
+  const emptyEl = document.getElementById('empty-state');
+  
+  previewEl.style.display = 'none';
+  emptyEl.style.display = 'block';
+  window.currentConfig = null;
+}
+
+function copyConfigToClipboard() {
+  const configContentEl = document.getElementById('config-content');
+  if (configContentEl && configContentEl.textContent) {
+    const configText = configContentEl.textContent;
+    
+    // Try modern clipboard API first
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(configText).then(() => {
+        showCopySuccess();
+      }).catch(err => {
+        console.error('Clipboard API failed:', err);
+        // Fallback to legacy method
+        fallbackCopyToClipboard(configText);
+      });
+    } else {
+      // Fallback to legacy method
+      fallbackCopyToClipboard(configText);
+    }
+  } else {
+    alert('No configuration to copy');
+  }
+}
+
+function fallbackCopyToClipboard(text) {
+  // Create a temporary textarea element
+  const textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.style.position = 'fixed';
+  textArea.style.left = '-999999px';
+  textArea.style.top = '-999999px';
+  document.body.appendChild(textArea);
+  
+  try {
+    textArea.focus();
+    textArea.select();
+    const successful = document.execCommand('copy');
+    
+    if (successful) {
+      showCopySuccess();
+    } else {
+      alert('Failed to copy to clipboard');
+    }
+  } catch (err) {
+    console.error('Fallback copy failed:', err);
+    alert('Failed to copy to clipboard');
+  } finally {
+    document.body.removeChild(textArea);
+  }
+}
+
+function showCopySuccess() {
+  const copyBtn = document.getElementById('copy-config');
+  const originalText = copyBtn.textContent;
+  const originalBackground = copyBtn.style.background;
+  
+  copyBtn.textContent = 'Copied!';
+  copyBtn.style.background = '#10b981';
+  copyBtn.style.color = 'white';
+  
+  setTimeout(() => {
+    copyBtn.textContent = originalText;
+    copyBtn.style.background = originalBackground;
+    copyBtn.style.color = '';
+  }, 2000);
+}
+
+function downloadConfig() {
+  if (window.currentConfig) {
+    const configText = JSON.stringify(window.currentConfig, null, 2);
+    const blob = new Blob([configText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'panda.config.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+}
+
+// Listen for messages from the plugin code
+window.addEventListener('message', (event) => {
+  const { type, config, error, options } = event.data.pluginMessage || {};
+  
+  if (type === 'panda-config-data') {
+    showPandaConfigPreview(config, window.currentOptions || options);
+  }
+  
+  if (type === 'token-template-data') {
+    showPandaConfigPreview(config, window.currentOptions || options);
+  }
+  
+  if (type === 'panda-config-error') {
+    hideLoading();
+    const emptyEl = document.getElementById('empty-state');
+    emptyEl.style.display = 'block';
+    emptyEl.innerHTML = `
+      <h3>Error generating config</h3>
+      <p>${error || 'An unexpected error occurred'}</p>
+      <button id="retry-generate" onclick="generateConfig()" style="margin-top: 16px; background: #0d99ff; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Try Again</button>
+    `;
+  }
+  
+  if (type === 'token-template-error') {
+    hideLoading();
+    const emptyEl = document.getElementById('empty-state');
+    emptyEl.style.display = 'block';
+    emptyEl.innerHTML = `
+      <h3>Error generating token template</h3>
+      <p>${error || 'An unexpected error occurred'}</p>
+      <button id="retry-template" onclick="generateConfig()" style="margin-top: 16px; background: #0d99ff; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Try Again</button>
+    `;
+  }
+  
+  if (type === 'combined-config-error') {
+    hideLoading();
+    const emptyEl = document.getElementById('empty-state');
+    emptyEl.style.display = 'block';
+    emptyEl.innerHTML = `
+      <h3>Error generating configuration</h3>
+      <p>${error || 'An unexpected error occurred'}</p>
+      <button id="retry-combined" onclick="generateConfig()" style="margin-top: 16px; background: #0d99ff; color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Try Again</button>
+    `;
+  }
+});
+
+function generateConfig() {
+  const includeFigmaVariables = document.getElementById('include-figma-variables').checked;
+  const includeSpacing = document.getElementById('include-spacing').checked;
+  const includeSizes = document.getElementById('include-sizes').checked;
+  const gridSystem = document.querySelector('input[name="grid-system"]:checked').value;
+  const unitConversion = document.querySelector('input[name="unit-conversion"]:checked').value;
+  const letterSpacingUnit = document.querySelector('input[name="letter-spacing-unit"]:checked').value;
+  const includeFullCircle = document.querySelector('input[name="include-full-circle"]:checked').value === 'true';
+  
+  if (!includeFigmaVariables && !includeSpacing && !includeSizes) {
+    alert('Please select at least one option (Figma Variables, Spacing Tokens, or Size Tokens)');
+    return;
+  }
+  
+  // Store options for later use
+  window.currentOptions = {
+    includeFigmaVariables,
+    includeSpacing,
+    includeSizes,
+    gridSystem,
+    unitConversion,
+    letterSpacingUnit,
+    includeFullCircle
+  };
+  
+  showLoading();
+  
+  if (includeFigmaVariables) {
+    // Generate from Figma variables with optional token templates
+    parent.postMessage({ 
+      pluginMessage: { 
+        type: 'generate-combined-config',
+        includeFigmaVariables: true,
+        includeSpacing,
+        includeSizes,
+        gridSystem,
+        unitConversion,
+        letterSpacingUnit,
+        includeFullCircle
+      } 
+    }, '*');
+  } else {
+    // Generate only token templates
+    parent.postMessage({ 
+      pluginMessage: { 
+        type: 'generate-token-template',
+        includeSpacing,
+        includeSizes,
+        gridSystem,
+        unitConversion,
+        letterSpacingUnit,
+        includeFullCircle
+      } 
+    }, '*');
+  }
+}
+
+document.getElementById('generate-config').onclick = generateConfig;
+
+document.getElementById('cancel').onclick = () => {
+  parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*');
+};
+
+document.getElementById('copy-config').onclick = copyConfigToClipboard;
+document.getElementById('download-config').onclick = downloadConfig;
+document.getElementById('close-preview').onclick = hidePandaConfigPreview;
+</script>

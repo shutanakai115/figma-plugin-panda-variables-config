@@ -1,0 +1,175 @@
+# Panda Variables Config
+
+A Figma plugin that converts Figma variables to Panda CSS configuration tokens.
+
+## Features
+
+- **Convert Figma Variables**: Automatically convert Figma variables to Panda CSS tokens
+- **Multiple Property Support**: Supports Color, FontSize, LineHeight, LetterSpacing, FontWeight, and BorderRadius
+- **Grid System Templates**: Pre-configured spacing and size tokens for 4px and 8px grid systems
+- **Unit Conversion**: Choose between px and rem units (px and em for letter-spacing)
+- **Full Circle Values**: Optional inclusion of 100% border-radius for complete circles
+- **Semantic Tokens**: Support for both base tokens and semantic tokens with variable references
+
+## Supported Properties
+
+| Figma Variable | Panda CSS Token | Description |
+|---|---|---|
+| `Color_*` | `colors` | Color values (hex, rgba) |
+| `FontSize_*` | `fontSizes` | Font size values |
+| `LineHeight_*` | `lineHeights` | Line height values |
+| `LetterSpacing_*` | `letterSpacings` | Letter spacing values |
+| `FontWeight_*` | `fontWeights` | Font weight values |
+| `BorderRadius_*` | `radii` | Border radius values |
+
+## Future Support
+
+We plan to add support for additional Panda CSS token properties in future updates:
+
+- **Spacing**: `Spacing_*` → `spacing` tokens
+- **Sizes**: `Size_*` → `sizes` tokens  
+- **Shadows**: `Shadow_*` → `shadows` tokens
+- **Z-Index**: `ZIndex_*` → `zIndex` tokens
+- **Opacity**: `Opacity_*` → `opacity` tokens
+- **Border**: `Border_*` → `borders` tokens
+- **BorderWidth**: `BorderWidth_*` → `borderWidths` tokens
+
+These properties will be implemented following the same naming convention and conversion patterns as the currently supported properties.
+
+## Variable Naming Convention
+
+Use underscores (`_`) to separate segments in your Figma variable names:
+
+```
+PropertyName_Category_Subcategory
+```
+
+### Examples
+
+- `Color_Primary_Blue` → `colors.primary.blue`
+- `FontSize_Heading_Large` → `fontSizes.heading.large`
+- `LineHeight_Body_Normal` → `lineHeights.body.normal`
+- `FontWeight_Regular` → `fontWeights.regular`
+- `BorderRadius_Small` → `radii.small`
+
+## Usage
+
+1. **Install the Plugin**: Add this plugin to your Figma workspace
+2. **Create Variables**: Set up your Figma variables following the naming convention
+3. **Configure Options**:
+   - Choose grid system (4px or 8px)
+   - Select unit conversion (px or rem)
+   - Choose letter spacing unit (px or em)
+   - Optionally include full circle border-radius values
+4. **Generate Config**: Click "Generate Configuration" to create your Panda CSS config
+5. **Copy or Download**: Use the generated configuration in your Panda CSS setup
+
+## Configuration Options
+
+### Grid Systems
+- **4px Grid**: Strict 4px increments (4px, 8px, 12px, 16px, etc.)
+- **8px Grid**: Strict 8px increments (8px, 16px, 24px, 32px, etc.)
+
+### Unit Conversion
+- **px**: Preserve original pixel values
+- **rem**: Convert to rem units (16px = 1rem)
+
+### Letter Spacing Units
+- **px**: Preserve original pixel values
+- **em**: Convert to em units (16px = 1em)
+
+### Full Circle Values
+- **Don't include**: Only include BorderRadius variables from Figma
+- **Include full circle**: Add "full" radius value (100%) for complete circles
+
+## Token Templates
+
+The plugin includes pre-configured token templates for spacing and sizes:
+
+### 4px Grid System
+```json
+{
+  "spacing": {
+    "0": { "value": "0" },
+    "1": { "value": "0.25rem" }, // 4px
+    "2": { "value": "0.5rem" },  // 8px
+    "3": { "value": "0.75rem" },  // 12px
+    "4": { "value": "1rem" }      // 16px
+  }
+}
+```
+
+### 8px Grid System
+```json
+{
+  "spacing": {
+    "0": { "value": "0" },
+    "1": { "value": "0.5rem" },  // 8px
+    "2": { "value": "1rem" },     // 16px
+    "3": { "value": "1.5rem" },   // 24px
+    "4": { "value": "2rem" }      // 32px
+  }
+}
+```
+
+## Output Example
+
+```json
+{
+  "theme": {
+    "tokens": {
+      "colors": {
+        "primary": {
+          "blue": { "value": "#0066CC" }
+        }
+      },
+      "fontSizes": {
+        "heading": {
+          "large": { "value": "1.5rem" }
+        }
+      },
+      "radii": {
+        "small": { "value": "0.5rem" },
+        "full": { "value": "100%" }
+      }
+    },
+    "semanticTokens": {
+      "colors": {
+        "text": {
+          "primary": { "value": "{colors.primary.blue}" }
+        }
+      }
+    }
+  }
+}
+```
+
+## Development
+
+### Prerequisites
+
+- Node.js (https://nodejs.org/)
+- TypeScript: `npm install -g typescript`
+
+### Setup
+
+1. Clone this repository
+2. Install dependencies: `npm install`
+3. Install Figma plugin typings: `npm install --save-dev @figma/plugin-typings`
+4. Build the plugin: `npm run build`
+
+### Building
+
+```bash
+npm run build
+```
+
+This will compile TypeScript to JavaScript for the browser.
+
+## License
+
+MIT License
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
