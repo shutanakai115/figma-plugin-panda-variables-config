@@ -13,11 +13,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/shutanakai/panda-variables-config.git"
+    "url": "https://github.com/Mistral-Tech/figma-plugin-panda-variables-config.git"
   },
-  "homepage": "https://github.com/shutanakai/panda-variables-config#readme",
+  "homepage": "https://github.com/Mistral-Tech/figma-plugin-panda-variables-config#readme",
   "bugs": {
-    "url": "https://github.com/shutanakai/panda-variables-config/issues"
+    "url": "https://github.com/Mistral-Tech/figma-plugin-panda-variables-config/issues"
   },
   "keywords": [
     "figma",
