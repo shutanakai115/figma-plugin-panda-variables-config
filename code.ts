@@ -683,7 +683,8 @@ const PREFIX_TO_PROPERTY_MAP: Record<string, string> = {
   'LineHeight': 'lineHeights',
   'LetterSpacing': 'letterSpacings',
   'FontWeight': 'fontWeights',
-  'BorderRadius': 'radii'
+  'BorderRadius': 'radii',
+  'BorderWidth': 'borderWidths'
 };
 
 // Helper function to parse variable name and extract prefix/path
@@ -767,7 +768,7 @@ function pxToEm(pxValue: number): string {
 }
 
 // Helper function to generate full circle radius values
-function generateFullCircleValues(unitConversion: string = 'rem'): Record<string, { value: string }> {
+function generateFullCircleValues(_unitConversion: string = 'rem'): Record<string, { value: string }> {
   const fullCircleValues: Record<string, { value: string }> = {};
   
   // Use 100% for full circle - more semantic and CSS standard
@@ -777,7 +778,7 @@ function generateFullCircleValues(unitConversion: string = 'rem'): Record<string
 }
 
 // Helper function to format value for Panda CSS
-function formatValueForPandaCSS(value: any, variableType: string, propertyName: string = '', unitConversion: string = 'rem', letterSpacingUnit: string = 'em', includeFullCircle: boolean = false): string {
+function formatValueForPandaCSS(value: any, variableType: string, propertyName: string = '', unitConversion: string = 'rem', letterSpacingUnit: string = 'em', _includeFullCircle: boolean = false): string {
   if (value === null || value === undefined) {
     return 'null';
   }
@@ -812,7 +813,7 @@ function formatValueForPandaCSS(value: any, variableType: string, propertyName: 
           return `${value}px`;
         }
       } else {
-        // For other dimensions (spacing, sizes, fontSizes, lineHeights), use the general unit setting
+        // For other dimensions (spacing, sizes, fontSizes, lineHeights, borderWidths), use the general unit setting
         if (unitConversion === 'rem') {
           return pxToRem(value);
         } else {
@@ -859,7 +860,7 @@ function mergeDeep(target: any, source: any): any {
 }
 
 // Helper function to convert variable reference to Panda CSS format
-async function getVariableReference(aliasId: string, allVariables: VariableData[]): Promise<string> {
+async function getVariableReference(aliasId: string, _allVariables: VariableData[]): Promise<string> {
   try {
     const referencedVariable = await figma.variables.getVariableByIdAsync(aliasId);
     if (referencedVariable) {
@@ -875,12 +876,25 @@ async function getVariableReference(aliasId: string, allVariables: VariableData[
   return `{unknown.${aliasId}}`;
 }
 
+// Helper function to convert config object to TypeScript/JavaScript string
+function convertConfigToJavaScript(config: any, exportType: 'const' | 'export' = 'const'): string {
+  const configString = JSON.stringify(config, null, 2)
+    .replace(/"([^"]+)":/g, '$1:') // Remove quotes from object keys
+    .replace(/: "(\{[^}]+\})"/g, ': "$1"') // Keep token references as strings
+    .replace(/"/g, "'"); // Convert double quotes to single quotes for string values
+
+  if (exportType === 'export') {
+    return `export const pandaConfig = ${configString} as const;`;
+  } else {
+    return `const pandaConfig = ${configString} as const;`;
+  }
+}
+
 
 // Function to generate Panda CSS config
 async function generatePandaCSSConfig(variables: VariableData[], unitConversion: string = 'rem', letterSpacingUnit: string = 'em', includeFullCircle: boolean = false): Promise<any> {
   const tokens: any = {};
   const semanticTokens: any = {};
-  const errors: string[] = [];
   
   for (const variable of variables) {
     if (variable.pathSegments.length === 0) continue;
@@ -1026,10 +1040,21 @@ figma.ui.onmessage = async (msg: {type: string; [key: string]: any}) => {
 
   if (msg.type === 'generate-panda-config') {
     try {
-      const { unitConversion = 'rem', letterSpacingUnit = 'em', includeFullCircle = false } = msg;
+      const { unitConversion = 'rem', letterSpacingUnit = 'em', includeFullCircle = false, outputFormat = 'json' } = msg;
       const variables = await getAllVariables();
       const pandaConfig = await generatePandaCSSConfig(variables, unitConversion, letterSpacingUnit, includeFullCircle);
-      figma.ui.postMessage({ type: 'panda-config-data', config: pandaConfig });
+      
+      let formattedConfig: any;
+      let configString: string;
+      
+      if (outputFormat === 'typescript') {
+        configString = convertConfigToJavaScript(pandaConfig, 'const');
+        formattedConfig = { config: pandaConfig, formatted: configString, format: 'typescript' };
+      } else {
+        formattedConfig = { config: pandaConfig, format: 'json' };
+      }
+      
+      figma.ui.postMessage({ type: 'panda-config-data', ...formattedConfig });
     } catch (error) {
       console.error('Error generating Panda CSS config:', error);
       figma.ui.postMessage({ type: 'panda-config-error', error: 'Failed to generate Panda CSS config' });
@@ -1038,9 +1063,20 @@ figma.ui.onmessage = async (msg: {type: string; [key: string]: any}) => {
 
   if (msg.type === 'generate-token-template') {
     try {
-      const { includeSpacing, includeSizes, gridSystem, unitConversion = 'rem' } = msg;
+      const { includeSpacing, includeSizes, gridSystem, unitConversion = 'rem', outputFormat = 'json' } = msg;
       const tokenConfig = generateTokenConfig(includeSpacing, includeSizes, gridSystem, unitConversion);
-      figma.ui.postMessage({ type: 'token-template-data', config: tokenConfig });
+      
+      let formattedConfig: any;
+      let configString: string;
+      
+      if (outputFormat === 'typescript') {
+        configString = convertConfigToJavaScript(tokenConfig, 'const');
+        formattedConfig = { config: tokenConfig, formatted: configString, format: 'typescript' };
+      } else {
+        formattedConfig = { config: tokenConfig, format: 'json' };
+      }
+      
+      figma.ui.postMessage({ type: 'token-template-data', ...formattedConfig });
     } catch (error) {
       console.error('Error generating token template:', error);
       figma.ui.postMessage({ type: 'token-template-error', error: 'Failed to generate token template' });
@@ -1049,7 +1085,7 @@ figma.ui.onmessage = async (msg: {type: string; [key: string]: any}) => {
 
   if (msg.type === 'generate-combined-config') {
     try {
-      const { includeSpacing, includeSizes, gridSystem, unitConversion = 'rem', letterSpacingUnit = 'em', includeFullCircle = false } = msg;
+      const { includeSpacing, includeSizes, gridSystem, unitConversion = 'rem', letterSpacingUnit = 'em', includeFullCircle = false, outputFormat = 'json' } = msg;
       const variables = await getAllVariables();
       const figmaConfig = await generatePandaCSSConfig(variables, unitConversion, letterSpacingUnit, includeFullCircle);
       
@@ -1061,7 +1097,18 @@ figma.ui.onmessage = async (msg: {type: string; [key: string]: any}) => {
       
       // Merge configurations
       const combinedConfig = mergeConfigurations(figmaConfig, tokenConfig);
-      figma.ui.postMessage({ type: 'panda-config-data', config: combinedConfig });
+      
+      let formattedConfig: any;
+      let configString: string;
+      
+      if (outputFormat === 'typescript') {
+        configString = convertConfigToJavaScript(combinedConfig, 'const');
+        formattedConfig = { config: combinedConfig, formatted: configString, format: 'typescript' };
+      } else {
+        formattedConfig = { config: combinedConfig, format: 'json' };
+      }
+      
+      figma.ui.postMessage({ type: 'panda-config-data', ...formattedConfig });
     } catch (error) {
       console.error('Error generating combined config:', error);
       figma.ui.postMessage({ type: 'combined-config-error', error: 'Failed to generate combined configuration' });

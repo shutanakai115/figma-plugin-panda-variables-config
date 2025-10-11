@@ -576,6 +576,20 @@
                 <small>Add "full" radius value (100%) for complete circles</small>
               </label>
             </div>
+            
+            <div class="radio-group">
+              <h5>Output Format:</h5>
+              <label class="radio-label">
+                <input type="radio" name="output-format" value="json" id="output-json" checked>
+                <span>JSON</span>
+                <small>Standard JSON format</small>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="output-format" value="typescript" id="output-typescript">
+                <span>TypeScript/JavaScript</span>
+                <small>TypeScript/JavaScript const object with type annotations</small>
+              </label>
+            </div>
         
         <button id="generate-config" class="primary-btn">Generate Configuration</button>
       </div>
@@ -611,7 +625,7 @@ function hideLoading() {
   loadingEl.style.display = 'none';
 }
 
-function showPandaConfigPreview(config, options = {}) {
+function showPandaConfigPreview(config, options = {}, formatted = null, format = 'json') {
   const previewEl = document.getElementById('panda-config-preview');
   const contentEl = document.getElementById('config-content');
   const emptyEl = document.getElementById('empty-state');
@@ -623,12 +637,19 @@ function showPandaConfigPreview(config, options = {}) {
   // Display options summary in the header
   displayOptionsSummary(optionsSummaryEl, options);
   
-  // Display only the config content
-  contentEl.textContent = JSON.stringify(config, null, 2);
+  // Display config content based on format
+  if (format !== 'json' && formatted) {
+    contentEl.textContent = formatted;
+  } else {
+    contentEl.textContent = JSON.stringify(config, null, 2);
+  }
+  
   previewEl.style.display = 'block';
   
-  // Store config for copy/download functionality
+  // Store config and format for copy/download functionality
   window.currentConfig = config;
+  window.currentFormatted = formatted;
+  window.currentFormat = format;
 }
 
 function displayOptionsSummary(element, options) {
@@ -660,6 +681,14 @@ function displayOptionsSummary(element, options) {
   
   if (options.includeFullCircle) {
     tags.push('<span class="option-tag">Full Circle</span>');
+  }
+  
+  if (options.outputFormat) {
+    const formatDisplayNames = {
+      'json': 'JSON',
+      'typescript': 'TypeScript/JavaScript'
+    };
+    tags.push(`<span class="option-tag">${formatDisplayNames[options.outputFormat] || options.outputFormat}</span>`);
   }
   
   element.innerHTML = tags.join('');
@@ -773,12 +802,31 @@ function showCopySuccess() {
 
 function downloadConfig() {
   if (window.currentConfig) {
-    const configText = JSON.stringify(window.currentConfig, null, 2);
-    const blob = new Blob([configText], { type: 'application/json' });
+    let configText;
+    let filename;
+    let mimeType;
+    
+    const format = window.currentFormat || 'json';
+    
+    if (format === 'json') {
+      configText = JSON.stringify(window.currentConfig, null, 2);
+      filename = 'panda.config.json';
+      mimeType = 'application/json';
+    } else if (format === 'typescript') {
+      configText = window.currentFormatted || JSON.stringify(window.currentConfig, null, 2);
+      filename = 'panda.config.ts';
+      mimeType = 'text/typescript';
+    } else {
+      configText = JSON.stringify(window.currentConfig, null, 2);
+      filename = 'panda.config.json';
+      mimeType = 'application/json';
+    }
+    
+    const blob = new Blob([configText], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'panda.config.json';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -788,14 +836,14 @@ function downloadConfig() {
 
 // Listen for messages from the plugin code
 window.addEventListener('message', (event) => {
-  const { type, config, error, options } = event.data.pluginMessage || {};
+  const { type, config, error, options, formatted, format } = event.data.pluginMessage || {};
   
   if (type === 'panda-config-data') {
-    showPandaConfigPreview(config, window.currentOptions || options);
+    showPandaConfigPreview(config, window.currentOptions || options, formatted, format);
   }
   
   if (type === 'token-template-data') {
-    showPandaConfigPreview(config, window.currentOptions || options);
+    showPandaConfigPreview(config, window.currentOptions || options, formatted, format);
   }
   
   if (type === 'panda-config-error') {
@@ -840,6 +888,7 @@ function generateConfig() {
   const unitConversion = document.querySelector('input[name="unit-conversion"]:checked').value;
   const letterSpacingUnit = document.querySelector('input[name="letter-spacing-unit"]:checked').value;
   const includeFullCircle = document.querySelector('input[name="include-full-circle"]:checked').value === 'true';
+  const outputFormat = document.querySelector('input[name="output-format"]:checked').value;
   
   if (!includeFigmaVariables && !includeSpacing && !includeSizes) {
     alert('Please select at least one option (Figma Variables, Spacing Tokens, or Size Tokens)');
@@ -854,7 +903,8 @@ function generateConfig() {
     gridSystem,
     unitConversion,
     letterSpacingUnit,
-    includeFullCircle
+    includeFullCircle,
+    outputFormat
   };
   
   showLoading();
@@ -870,7 +920,8 @@ function generateConfig() {
         gridSystem,
         unitConversion,
         letterSpacingUnit,
-        includeFullCircle
+        includeFullCircle,
+        outputFormat
       } 
     }, '*');
   } else {
@@ -883,7 +934,8 @@ function generateConfig() {
         gridSystem,
         unitConversion,
         letterSpacingUnit,
-        includeFullCircle
+        includeFullCircle,
+        outputFormat
       } 
     }, '*');
   }

@@ -14,6 +14,7 @@ Transform your Figma design system variables into production-ready Panda CSS con
 - **Unit Conversion**: Choose between px and rem units (px and em for letter-spacing)
 - **Full Circle Values**: Optional inclusion of 100% border-radius for complete circles
 - **Semantic Tokens**: Support for both base tokens and semantic tokens with variable references
+- **Multiple Output Formats**: Export as JSON or TypeScript/JavaScript object format
 
 ## Supported Properties
 
@@ -25,6 +26,7 @@ Transform your Figma design system variables into production-ready Panda CSS con
 | `LetterSpacing_*` | `letterSpacings` | Letter spacing values |
 | `FontWeight_*` | `fontWeights` | Font weight values |
 | `BorderRadius_*` | `radii` | Border radius values |
+| `BorderWidth_*` | `borderWidths` | Border width values |
 
 ## Future Support
 
@@ -36,7 +38,6 @@ We plan to add support for additional Panda CSS token properties in future updat
 - **Z-Index**: `ZIndex_*` → `zIndex` tokens
 - **Opacity**: `Opacity_*` → `opacity` tokens
 - **Border**: `Border_*` → `borders` tokens
-- **BorderWidth**: `BorderWidth_*` → `borderWidths` tokens
 
 These properties will be implemented following the same naming convention and conversion patterns as the currently supported properties.
 
@@ -55,6 +56,7 @@ PropertyName_Category_Subcategory
 - `LineHeight_Body_Normal` → `lineHeights.body.normal`
 - `FontWeight_Regular` → `fontWeights.regular`
 - `BorderRadius_Small` → `radii.small`
+- `BorderWidth_Thin` → `borderWidths.thin`
 
 ## Usage
 
@@ -64,6 +66,7 @@ PropertyName_Category_Subcategory
    - Choose grid system (4px or 8px)
    - Select unit conversion (px or rem)
    - Choose letter spacing unit (px or em)
+   - Select output format (JSON or TypeScript/JavaScript)
    - Optionally include full circle border-radius values
 4. **Generate Config**: Click "Generate Configuration" to create your Panda CSS config
 5. **Copy or Download**: Use the generated configuration in your Panda CSS setup
@@ -81,6 +84,10 @@ PropertyName_Category_Subcategory
 ### Letter Spacing Units
 - **px**: Preserve original pixel values
 - **em**: Convert to em units (16px = 1em)
+
+### Output Formats
+- **JSON**: Standard JSON format for direct use in Panda CSS configuration
+- **TypeScript/JavaScript**: Object format with proper syntax for TypeScript/JavaScript files
 
 ### Full Circle Values
 - **Don't include**: Only include BorderRadius variables from Figma
@@ -142,8 +149,9 @@ The plugin includes pre-configured token templates for spacing and sizes:
 }
 ```
 
-## Output Example
+## Output Examples
 
+### JSON Format
 ```json
 {
   "theme": {
@@ -172,6 +180,37 @@ The plugin includes pre-configured token templates for spacing and sizes:
     }
   }
 }
+```
+
+### TypeScript/JavaScript Format
+```typescript
+const pandaConfig = {
+  theme: {
+    tokens: {
+      colors: {
+        primary: {
+          blue: { value: '#0066CC' }
+        }
+      },
+      fontSizes: {
+        heading: {
+          large: { value: '1.5rem' }
+        }
+      },
+      radii: {
+        small: { value: '0.5rem' },
+        full: { value: '100%' }
+      }
+    },
+    semanticTokens: {
+      colors: {
+        text: {
+          primary: { value: '{colors.primary.blue}' }
+        }
+      }
+    }
+  }
+} as const;
 ```
 
 ## Development

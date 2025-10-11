@@ -1,6 +1,6 @@
 {
   "name": "figma-plugin-panda-variables-config",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "🚀 Convert Figma Variables to Panda CSS Tokens - Automatically generate design system tokens with support for colors, typography, spacing, and more. Perfect for design-to-code workflows!",
   "main": "code.js",
   "scripts": {
